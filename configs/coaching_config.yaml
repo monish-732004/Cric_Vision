@@ -1,0 +1,45 @@
+coaching:
+  similarity:
+    dtw_radius: 10 #dynamic timing wrapping radius used in DTW to find similarity between two poses not my timings but body movements
+    min_similarity_threshold: 0.60 # atleast 60 percent it should match the similarity of both poses 
+    excellent_threshold: 0.90 # if it is above 90 percent then it is excellent 
+    good_threshold: 0.80 # if it is above 80 percent then it is good 
+    average_threshold: 0.65 # if it is above 65 percent then it is average 
+
+  phases:
+    batting: ["Setup", "Backlift", "Downswing", "Contact", "FollowThrough"] #sequence of batting
+    bowling: ["Runup", "LoadUp", "Delivery", "Release", "FollowThrough"] #sequence of bowling 
+
+  recommendations:
+    max_per_session: 3 #at a time three suggestions are given 
+    priority_phase: "Contact" #priority is given to contact phase first 
+
+  report:
+    output_dir: "data/coaching_reports/" #directory where reports are stored 
+    include_overlay: true #if true then overlay is included in the report 
+    format: "dict" #format of the report 
+
+  pose: #pose estimation parameters 
+    model_complexity: 1 #complexity of the model
+    min_detection_confidence: 0.6 #minimum confidence for detection
+    min_tracking_confidence: 0.5 #minimum confidence for tracking
+
+  video: #video processing parameters 
+    target_fps: 30 #target frames per second
+    max_frames: 300 #maximum frames to process
+    output_size: [256, 256] #output size of the video and we are resizing to have sames sizes of the video throughout the pipeline 
+    yolo_conf: 0.4 #yolo confidence threshold that above this it will take into consideration
+    yolo_iou: 0.5 #checks whthere are we detecting the same guy twice. if it is more than 50 percent then we are merging them and considering as a single player
+
+
+progression:
+  min_sessions: 5 #minimum sessions required for progression over the 5 days
+  min_skills: 3 #minimum skills required for progression (taking three skills for consideration)
+  mastery_threshold: 80.0 #mastery threshold for progression. he gets to move into the next only when this reaches paricular consideration 
+  plateau_slope_threshold: 1.0 # slope threshold for detecting plateau. did he stop improving 
+  plateau_sessions: 3 #number of sessions to consider for plateau. if he is improvemnt stays idle for three sessions . 
+  readiness_bands:
+    - [85, 100, "Ready"]
+    - [65, 85,  "Almost Ready"]
+    - [40, 65,  "In Development"]
+    - [0,  40,  "Early Stage"]

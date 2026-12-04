@@ -1,0 +1,81 @@
+clip_path,answer,dataset_label,model_prediction
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid56_97.avi,cant_tell,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid1_40.avi,lofted_only,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid122_13.avi,lofted_only,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid394_6.avi,lofted_only,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid466_9.avi,both,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid517_66.avi,cant_tell,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid384_77.avi,cant_tell,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid330_21.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid384_11.avi,cant_tell,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid99_41.avi,both,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid494_27.avi,cant_tell,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid321_12.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid90_27.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid510_25.avi,cant_tell,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid148_9.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid364_50.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid435_36.avi,lofted_only,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid107_6.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid34_13.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid437_30.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid384_76.avi,cant_tell,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid16_22.avi,cant_tell,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid52_2.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid494_15.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid466_8.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid222_4.avi,both,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid330_10.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid1_37.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid476_31.avi,cant_tell,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid428_13.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid490_8.avi,lofted_only,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid455_22.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid476_20.avi,cant_tell,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid52_10.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid122_2.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid172_24.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid428_14.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid510_13.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid510_18.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid6_8.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid384_78.avi,lofted_only,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid341_16.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid92_49.avi,dtw_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid92_18.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid455_12.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid431_3.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid466_23.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid437_72.avi,cant_tell,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid75_19.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid510_4.avi,cant_tell,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid466_12.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid16_24.avi,cant_tell,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid187_35.avi,cant_tell,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid382_32.avi,cant_tell,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid193_16.avi,cant_tell,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid437_33.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid322_9.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid75_23.avi,cant_tell,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid455_5.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid476_15.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid435_20.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid56_19.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid104_5.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid534_28.avi,both,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid330_22.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid384_62.avi,cant_tell,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid90_20.avi,both,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid437_22.avi,lofted_only,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid34_26.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid504_9.avi,cant_tell,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid213_53.avi,cant_tell,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid206_23.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid92_10.avi,both,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid435_34.avi,lofted_only,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid256_6.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid357_14.avi,lofted_only,lofted_offside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid534_30.avi,both,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid189_10.avi,cant_tell,down_the_wicket,lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid437_67.avi,cant_tell,lofted_legside,down_the_wicket
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid394_1.avi,lofted_only,lofted_legside,down_the_wicket

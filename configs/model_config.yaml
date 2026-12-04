@@ -1,0 +1,76 @@
+preprocessing:
+  target_fps: 30 # Converts or samples videos to 30 frames per second.This provides a consistent video frame rate across different recordings.
+  max_frames: 90
+  output_size: [256, 256]
+  quality_threshold: 20.0 # Laplacian variance threshold, # Detects blurry frames and helps remove low-quality images.
+  motion_threshold: 0.5   # Helps filter out frames with very little movement.
+  pose_visibility_threshold: 0.5  # A landmark with visibility below 0.5 may be considered unreliable.
+  savgol_window: 5 # Reduces small, unwanted fluctuations in detected body movements , Uses a window of 5 consecutive observations for smoothing pose coordinates.
+  savgol_poly: 2 # Helps smooth pose data while preserving movement patterns. Fits a second-degree polynomial within each Savitzky-Golay window.
+  sequence_target_length: 90 # Shorter sequences may need padding; longer ones may need truncation or sampling.
+  sliding_window_size: 30 # Each window can be analyzed independently.
+  sliding_window_stride: 10 # Creates overlapping sequences so important cricket actions are less likely to be missed.
+  per_phase_length: 22 # preparation, execution, contact and follow-through.
+
+models:
+
+  shot_classifier:
+    bilstm_hidden: 256        # BiLSTM hidden units — 256 works well for 27 pose features
+    bilstm_layers: 2          # 2 stacked BiLSTM layers for temporal depth
+    dropout: 0.4              # 40% dropout to prevent overfitting on small dataset
+    num_classes: 15           # CricShot10k: 15 shot classes
+    pretrained_backbone: true # Use pretrained MobileNetV2 feature extractor if available
+
+  delivery_classifier:
+    bilstm_hidden: 256        # Same architecture as shot classifier
+    bilstm_layers: 2          
+    dropout: 0.4              
+    num_classes: 4            # UPDATED: bouncer, yorker, spin, swing
+    pretrained_backbone: true 
+
+  resnet_lstm:
+    lstm_hidden: 512          # Larger hidden size — ResNet features are higher-dim than pose
+    lstm_layers: 2
+    dropout: 0.3
+    num_classes: 15           # CricShot10k: 15 shot classes
+
+  i3d:
+    num_classes: 15           # CricShot10k: 15 shot classes
+    dropout: 0.5              # Higher dropout — I3D is prone to overfitting on small data
+    pretrained_weights: null  # UPDATED: weight file missing, initialise random weights
+
+  timesformer:
+    num_classes: 15           # CricShot10k: 15 shot classes
+    num_frames: 8             # TimeSformer uses sparse 8-frame sampling by design
+    patch_size: 16            # 16×16 pixel patches from each frame
+    embed_dim: 768            # Transformer embedding dimension
+    num_heads: 12             # Attention heads — standard ViT-Base config
+    num_layers: 12            # Transformer depth — standard ViT-Base config
+    pretrained_weights: null  # UPDATED: weight file missing, initialise random weights
+
+  stgcn:
+    num_classes: 15           # CricShot10k: 15 shot classes
+    num_joints: 33            # Correct for MediaPipe — 33 body landmarks
+    channels: [64, 64, 64, 128, 128, 128, 256, 256, 256]  # 9-layer graph conv channel sizes
+
+  cricnet:
+    num_classes: 15           # CricShot10k: 15 shot classes
+    num_frames: 90            # UPDATED: 90 frames = 3s at 30fps, matches sequence_target_length
+    pgat_layers: 3            # Pose Graph Attention layers
+    embed_dim: 512            # Feature embedding size
+    num_heads: 8              # Attention heads for pose-graph transformer
+    supcon_weight: 0.3        # Supervised contrastive loss weight (30% of total loss)
+    pretrained_backbone: true # Use pretrained backbone if available
+
+training:
+  batch_size: 16              # 16 samples per batch — fits ~200 clip dataset
+  num_epochs: 30              # Max epochs; early stopping will likely trigger before this
+  learning_rate: 0.0001       # 1e-4 — standard for fine-tuning / small datasets
+  weight_decay: 0.0001        # L2 regularisation to reduce overfitting
+  scheduler: cosine           # Cosine annealing — smoothly decays LR to near zero
+  early_stopping_patience: 8  # Stop if val loss doesn't improve for 8 consecutive epochs
+  device: auto                # Uses CUDA if available, falls back to CPU
+
+algo_comparison:
+  results_path: "configs/algo_comparison_results.json"  # Where benchmark results are saved
+  num_benchmark_batches: 100  # Number of batches used for speed/accuracy benchmarking

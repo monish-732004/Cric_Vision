@@ -1,0 +1,149 @@
+paths:
+  raw_videos: data/raw/videos
+  cricsheet_dir: data/raw/cricsheet
+  lmdb_batting: data/lmdb/batting
+  lmdb_bowling: data/lmdb/bowling
+  hdf5_store: data/hdf5/cricket_features.h5
+  parquet_frames: data/parquet/frames
+  parquet_stats: data/parquet/stats
+  checkpoints: checkpoints/
+  # legacy keys kept for compatibility with the classifier pipeline
+  cricsheet: data/raw/cricsheet
+  frames: data/processed/frames
+  annotations: data/processed/annotations
+  features: data/processed/features
+  splits: data/splits
+  results: results/
+
+lmdb:
+  map_size_gb: 200
+  write_batch_size: 1000
+  lock: false
+
+hdf5:
+  compression: gzip
+  compression_opts: 4
+  chunk_size: 32
+
+mongodb:
+  uri: mongodb://localhost:27017
+  database: cricket_analysis
+  collections:
+    deliveries: delivery_annotations
+    matches: match_registry
+
+spark:
+  app_name: CricketFramePipeline
+  master: local[*]
+  executor_memory: 4g
+  driver_memory: 8g
+  minio_endpoint: http://localhost:9000
+  minio_access_key: minioadmin
+  minio_secret_key: minioadmin
+
+cv_pipeline:
+  frame_sample_rate: 3
+  clip_length_frames: 30
+  resize: [224, 224]
+  yolo_model: yolov8m.pt
+  yolo_conf_threshold: 0.5
+  bytetrack_track_thresh: 0.5
+  bytetrack_match_thresh: 0.8
+  jpeg_quality: 90
+
+preprocessing:
+  quality_threshold: 20.0
+  max_frames: 90
+  sequence_target_length: 90
+  per_phase_length: 22
+  target_fps: 30
+  output_size: [256, 256]
+
+dataset:
+  max_seq_len: 90                    # matches sequence_target_length above
+  augment_train: true
+  # --- augmentations that apply to joint-angle features ---
+  horizontal_flip_prob: 0.5          # swap left/right joints; label remapped via label_flip_map
+  temporal_dropout_rate: 0.2         # randomly zero 20% of frames (MediaPipe drop-out sim)
+  pose_noise_sigma: 0.005            # gaussian noise on angles (batsman style variance)
+  joint_dropout_prob: 0.1            # each joint has 10% chance to be zeroed per frame
+  temporal_scale_range: [0.8, 1.2]  # time-stretch clip (same shot at different speeds)
+  # --- NOT used (pixel-level or coordinate-level only) ---
+  # brightness_jitter: 0.2          # applies to RGB frames, not joint angles
+  # scale_jitter: 0.15              # angles are scale-invariant
+  # rotation_jitter_deg: 10         # angles are rotation-invariant
+
+splits:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  seed: 42
+
+model1:
+  backbone: mobilenet_v2
+  pretrained: true
+  bilstm_hidden: 256
+  bilstm_layers: 2
+  bilstm_dropout: 0.3
+  num_shot_classes: 13              # 13 usable classes from CricShot10k (cover_drive + upper_cut excluded — all clips failed preprocessing)
+  num_delivery_classes: 8
+  sequence_length: 90               # updated from 30 to match preprocessing
+  batch_size: 16
+  learning_rate: 0.0001
+  epochs: 50
+  patience: 10
+  class_weighting: true
+
+model2:
+  target: strike_rate
+  catboost:
+    iterations: 1000
+    learning_rate: 0.05
+    depth: 6
+    eval_metric: RMSE
+    early_stopping_rounds: 50
+  random_forest:
+    n_estimators: 500
+    max_depth: 15
+    min_samples_leaf: 5
+    random_state: 42
+  stacking_meta_model: ridge
+
+# 13 classes present in processed data (indices match train.py CLASSES list order)
+shot_classes:
+  defensive: 0
+  down_the_wicket: 1
+  flick: 2
+  hook: 3
+  late_cut: 4
+  lofted_legside: 5
+  lofted_offside: 6
+  pull: 7
+  reverse_sweep: 8
+  scoop: 9
+  square_cut: 10
+  straight_drive: 11
+  sweep: 12
+
+delivery_classes:
+  outswing: 0
+  inswing: 1
+  off_spin: 2
+  leg_spin: 3
+  yorker: 4
+  bouncer: 5
+  slower_ball: 6
+  seam_straight: 7
+
+# Used by horizontal_flip augmentation to remap labels after mirroring
+# Off-side shots become on-side shots and vice versa
+label_flip_map:
+  batting:
+    lofted_legside: lofted_offside   # clear mirror pair
+    lofted_offside: lofted_legside
+    sweep: reverse_sweep             # a reverse sweep IS a mirrored sweep
+    reverse_sweep: sweep
+    # all other shots keep their label after flip
+  bowling:
+    outswing: inswing
+    inswing: outswing

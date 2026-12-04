@@ -1,0 +1,30 @@
+Features per clip: 555  |  clips: train=4473, val=894, test=894
+LR iterations: 344 of 5000
+
+logistic_regression
+  train acc=0.4936  macro_f1=0.4803
+  val   acc=0.3065  macro_f1=0.2839
+  test  acc=0.3188  macro_f1=0.2868
+  class               val F1  test F1
+  defensive            0.333    0.339
+  down_the_wicket      0.306    0.338
+  flick                0.352    0.352
+  hook                 0.442    0.434
+  late_cut             0.181    0.103
+  lofted               0.363    0.390
+  pull                 0.129    0.125
+  square_cut           0.165    0.212
+
+hist_gradient_boosting
+  train acc=1.0000  macro_f1=1.0000
+  val   acc=0.3926  macro_f1=0.2788
+  test  acc=0.3881  macro_f1=0.2616
+  class               val F1  test F1
+  defensive            0.310    0.231
+  down_the_wicket      0.285    0.310
+  flick                0.368    0.368
+  hook                 0.536    0.485
+  late_cut             0.073    0.042
+  lofted               0.510    0.517
+  pull                 0.110    0.103
+  square_cut           0.039    0.036

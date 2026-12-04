@@ -1,0 +1,118 @@
+app:
+  title: "CricVision Analytics"
+  version: "1.0.0"
+  live_mode: false
+  default_match: "IND_AUS_T20I_2025_01"
+
+paths:
+  features_store: "data/features/"
+  lmdb_store:     "data/frames/"
+  models_dir:     "models/"
+  annotations:    "data/annotations/"
+  cricsheet:      "data/cricsheet/"
+
+matches:
+  - id: "IND_AUS_T20I_2025_01"
+    label: "IND vs AUS — T20I 2025"
+    format: "T20I"
+    innings: 2
+  - id: "IPL_2025_MI_CSK_01"
+    label: "IPL 2025 — MI vs CSK"
+    format: "T20"
+    innings: 2
+
+shot_classes:
+  - cover_drive
+  - defensive
+  - down_the_wicket
+  - flick
+  - hook
+  - late_cut
+  - lofted_legside
+  - lofted_offside
+  - pull
+  - reverse_sweep
+  - scoop
+  - square_cut
+  - straight_drive
+  - sweep
+  - upper_cut
+
+delivery_classes:
+  - outswing
+  - inswing
+  - off_spin
+  - leg_spin
+  - yorker
+  - bouncer
+  - slower_ball
+  - seam_straight
+
+model:
+  shot_classifier_path:          "models/shot_classifier.pt"
+  delivery_classifier_path:      "models/delivery_classifier.pt"
+  readiness_predictor_path:      "models/readiness_predictor.pkl"
+  shot_confidence_threshold:     0.75
+  delivery_confidence_threshold: 0.70
+
+datasets:
+  video:
+    - name: "CricShot10"
+      clips: 1894
+      classes: 10
+      status: active
+      path: "data/video/cricshot10/"
+      description: "10-class batting shot classification. Covers cover drive, defensive, flick, hook, late cut, lofted, pull, square cut, straight drive, sweep."
+      tags: ["Video", "Labeled", "Model 1 Primary"]
+    - name: "CEA CVPRW 2024"
+      clips: 4000
+      classes: 8
+      status: pending
+      path: "data/video/cea_2024/"
+      description: "Cricket Event Analysis dataset from CVPRW 2024. Pose-annotated bowling action clips with multi-camera footage."
+      tags: ["Video", "Pose-annotated", "Research"]
+    - name: "Roboflow Cricket"
+      frames: 12000
+      classes: 3
+      status: active
+      path: "data/video/roboflow/"
+      description: "YOLOv8-ready annotated frames for player detection, ball tracking and wicket segmentation."
+      tags: ["CV / Detection", "YOLO-ready", "Annotated"]
+    - name: "JUCricket"
+      frames: 15728
+      classes: 20
+      status: active
+      path: "data/JUCricket-main/JUCricket-main/"
+      description: "Fine-grained cricket action classification across 4 roles (Batting 7 shots, Bowling 2 types, Fielding 5 actions, Umpire 6 signals). Includes motion-blur, noise, and low-res distortion variants. Benchmarked on CNNs, ViT, and CLIP."
+      tags: ["Image", "Fine-grained", "Multi-role", "Coaching Reference"]
+    - name: "CricShot10k"
+      clips: 10086
+      classes: 15
+      status: active
+      path: "data/CricShot10k-main/CricShot10k-main/"
+      description: "Large-scale video dataset — 10,086 clips across 15 batting shot classes (Cover Drive, Defensive, Down The Wicket, Flick, Hook, Late Cut, Lofted Legside/Offside, Pull, Reverse Sweep, Scoop, Square Cut, Straight Drive, Sweep, Upper Cut). Best model: EfficientNetV2-S + GRU (89% accuracy). IEEE Access 2026."
+      tags: ["Video", "Batting", "Shot Classification", "CNN-RNN"]
+    - name: "UJ AQA CricketVision"
+      samples: 8540
+      classes: 5
+      status: active
+      path: "data/uj-aqa-cricketvision-main/uj-aqa-cricketvision-main/"
+      description: "Action Quality Assessment dataset — 8,540 cricket batting execution samples scored 1–9 per body part (Head, Shoulder, Hand, Hip, Feet). Architecture: I3D autoencoder + LSTM regression. Spearman correlation 0.84."
+      tags: ["Pose", "Quality Assessment", "AQA", "Coaching"]
+    - name: "Bowl Release Challenge"
+      clips: 65
+      deliveries: 286
+      status: active
+      path: "data/archive (3)/"
+      description: "Real match 2-over video clips with per-frame bowl release annotations. Each release event carries bowling_type (fast/spin), bowler_hand, bowling_from (over/around wicket), and bounding box. 18 train / 8 test / 14 challenge videos across 6 camera angles."
+      tags: ["Video", "Annotated", "Bowl Release", "Bowling Analysis"]
+
+venues:
+  - "Wankhede Stadium, Mumbai"
+  - "Eden Gardens, Kolkata"
+  - "Chinnaswamy Stadium, Bengaluru"
+  - "Arun Jaitley Stadium, Delhi"
+  - "MA Chidambaram Stadium, Chennai"
+  - "MCG, Melbourne"
+  - "Lords, London"
+  - "Headingley, Leeds"

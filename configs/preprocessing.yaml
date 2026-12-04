@@ -1,0 +1,15 @@
+# configs/preprocessing.yaml
+# Pipeline auto-loads this file if it exists — no code changes needed.
+
+quality_threshold: 10.0    # 10 = accept slightly blurry frames; recovers more of the 2,760 failed clips
+max_frames: 90             # 3s at 30fps — matches real cricket delivery/shot duration
+pad_target_length: 90      # output shape will be (90, 27)
+per_phase_length: 22       # 4 phases × 22 = 88 ≈ 90 frames
+target_fps: 30  # Process or output video at 30 frames per second. Controls how many frames are analyzed each second.
+output_size: [256, 256]
+pose_visibility_threshold: 0.5 #A keypoint (e.g. elbow, knee) is only considered valid if its visibility/confidence score is ≥ 0.5. Below this, it’s treated as undetected and ignored.
+motion_threshold: 0.5 #The minimum amount of movement between frames to count as actual motion (vs. noise/jitter). Movements below this are ignored.
+savgol_window: 5
+savgol_poly: 2
+sliding_window_size: 30
+sliding_window_stride: 10

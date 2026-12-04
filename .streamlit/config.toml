@@ -1,0 +1,16 @@
+[server]
+headless = true
+port = 8501
+
+[client]
+showSidebarNavigation = true
+
+[theme]
+base = "dark"
+backgroundColor = "#0B0F19"
+secondaryBackgroundColor = "#141928"
+textColor = "#DDE8F8"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false

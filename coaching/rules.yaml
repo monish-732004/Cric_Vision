@@ -1,0 +1,882 @@
+# CricVision MVP coaching rules.
+#
+# EVERY "good_range" BELOW IS A PLACEHOLDER – TO BE SET BY A COACH.
+# The numbers were picked only so the pipeline can produce a pass/fail result end to end.
+# They are not coaching knowledge and must not be shown to players as if they were.
+# Feedback messages and drills are placeholders as well, until a coach confirms them.
+#
+# good_range: [min, max] in the metric's units; null means no limit on that side.
+# priority: lower number = more important; it decides which corrections are shown first.
+# tier: free | premium. Free users only see free checks among their corrections.
+# message_low / message_high (optional): used instead of message_fail when the value is below / above
+# the range, so two-sided checks give the right direction of correction.
+#
+# Research fields (docs/research_findings.md, docs/rulebook/<shot>.md):
+#   active: false        the shot is hidden from players and never evaluated until a coach approves it
+#                        and its metrics are implemented in coaching/metrics.py.
+#   good_range [null, null]   no value yet (allowed only on inactive shots).
+#   evidence             short references with numbers; never a coaching rule on its own.
+#   suggested_start      a research value a coach MAY start from. Still awaiting coach approval; it is
+#                        not copied into good_range automatically.
+#   measurable_side_on   yes | partly | no: can CoachMe measure it from side-on phone video?
+#   proposed_checks      checks the research suggests, not evaluated yet (metric not implemented).
+#   camera_mode          side_on | front_on: how this shot must be filmed (docs/camera_modes.md). CoachMe picks
+#                        it from the shot and shows the matching filming tip. A shot can only be active if its
+#                        camera mode is implemented (front_on has no metrics yet).
+#   camera_needed        on a check: this check needs a different camera from the shot's mode.
+
+threshold_status: "PLACEHOLDER – to be set by a coach"
+
+# Filming modes. The tip is shown when a session starts and with every upload prompt.
+camera_modes:
+  side_on:
+    name: "Side-on"
+    implemented: true
+    upload_text: "Film side-on, whole body in frame."
+    tip: "Tip: phone on a tripod outside the netting, at hip height, 5–10 m away, square of the crease on your off side. Landscape, 60 fps if your phone has it."
+    protocol: docs/filming_protocol.md
+  front_on:
+    name: "Front-on"
+    implemented: false          # no front-on metrics yet; shots in this mode stay inactive
+    upload_text: "Film front-on, from behind the bowler's end, whole body in frame."
+    tip: "Tip: phone on a tripod BEHIND the bowler's-end net or screen, in line with the stumps, never in the path of the ball or the bowler's run-up. Zoom so the batter fills about half the height. Landscape, 60 fps."
+    protocol: docs/camera_modes.md
+
+# How each metric is measured (coaching/metrics.py). These are engineering defaults.
+# All are 2D from the side-on camera, in torso lengths unless stated; +x points towards the bowler.
+# A side-on camera cannot see sideways head movement (falling to the off or leg side); that needs a
+# front-on angle in a future version.
+metric_definitions:
+  head_vertical_movement:
+    definition: "Range of nose height from backlift start to contact. Vertical only, because the head is expected to move forward with the stride."
+    status: "definition to be confirmed by coach"
+  head_total_movement:
+    definition: "Largest distance of the nose from its backlift-start position, backlift start to contact (reported, not checked)."
+    status: "definition to be confirmed by coach"
+  head_over_front_knee:
+    definition: "Nose x minus front knee x at contact; > 0 = head ahead of the knee, towards the bowler."
+    status: "definition to be confirmed by coach"
+  front_knee_angle:
+    definition: "Front hip-knee-ankle angle at contact, in degrees; 180 = straight leg."
+    status: "definition to be confirmed by coach"
+  front_elbow_height:
+    definition: "Front elbow height minus front wrist height at contact; > 0 = elbow above the hands (high elbow)."
+    status: "definition to be confirmed by coach"
+  stride_length:
+    definition: "Furthest forward travel of the front ankle from its stance position, up to contact."
+    status: "definition to be confirmed by coach"
+  finish_balance:
+    definition: "Mean standard deviation of the mid-hip and mid-shoulder positions over the last 0.3 s; lower = steadier."
+    status: "definition to be confirmed by coach"
+  # ── Proposed metrics. Used only by inactive shots and proposed_checks; never shown to players. ──
+  # camera: side_on = implemented in coaching/metrics.py compute_proposed() (PROPOSED_UNITS, unit-tested on
+  # synthetic landmarks); front_on = needs the front-on camera mode, not built yet (docs/camera_modes.md).
+  head_forward_of_base:
+    definition: "Nose x minus the midpoint of the back toe and the front heel at contact (the centre base point of Taliep 2008); > 0 = head towards the bowler."
+    camera: side_on
+    status: "proposed – implemented, not active; definition to be confirmed by coach"
+  head_forward_travel:
+    definition: "Nose x at contact minus nose x at backlift start; < 0 = the head went back (pull, hook)."
+    camera: side_on
+    status: "proposed – implemented, not active"
+  trigger_movement:
+    definition: "Largest along-the-pitch movement of either ankle after the first 0.2 s and before the backlift or stride starts, in torso lengths. A coach sets the distance that counts as a trigger."
+    camera: side_on
+    status: "proposed – implemented, not active; side-on sees the back/forward part of a trigger, not the 'across' part"
+  stride_onset_to_contact:
+    definition: "Seconds from the start of the front-foot stride (10 % of its travel) to contact."
+    camera: side_on
+    status: "proposed – implemented, not active"
+  stride_land_to_contact:
+    definition: "Seconds from the front foot landing (90 % of its travel) to contact."
+    camera: side_on
+    status: "proposed – implemented, not active"
+  downswing_duration:
+    definition: "Seconds from the top of the backlift to contact."
+    camera: side_on
+    status: "proposed – implemented, not active"
+  back_foot_travel:
+    definition: "How far the back ankle moved back towards the stumps (−x) from its stance position, up to contact, in torso lengths (>= 0)."
+    camera: side_on
+    status: "proposed – implemented, not active; the 'across' part is back_foot_across (front-on)"
+  back_foot_across:
+    definition: "Sideways travel of the back foot towards off stump from the stance, up to contact."
+    camera: front_on
+    status: "proposed – needs the front-on camera; not built"
+  head_over_back_foot:
+    definition: "Nose x minus back ankle x at contact; ≈ 0 = head over the back foot."
+    camera: side_on
+    status: "proposed – implemented, not active"
+  head_lateral_offset:
+    definition: "Sideways distance of the head from the line of the ball at contact (inside / on / outside the line)."
+    camera: front_on
+    status: "proposed – needs the front-on camera (and the ball or the bat as a reference); not built"
+  lead_elbow_angle:
+    definition: "Front shoulder-elbow-wrist angle at contact in degrees; 180 = straight front arm."
+    camera: side_on
+    status: "proposed – implemented, not active; foreshortened in 2D when the arm points at the camera"
+  lead_elbow_extension:
+    definition: "Lead elbow angle at contact minus its smallest value between the top of the backlift and contact (Peploe et al. 2019, in 2D)."
+    camera: side_on
+    status: "proposed – implemented, not active; foreshortened in 2D"
+  hip_shoulder_separation:
+    definition: "Difference between pelvis and shoulder rotation in the transverse plane (the 'X-factor' / 'Z-factor'), at the start of the downswing and its maximum."
+    camera: front_on
+    status: "proposed – rotation about the vertical axis is not visible side-on; needs front-on (shoulder and hip line angles) or 3D; not built"
+  hands_ahead_of_front_knee:
+    definition: "Mean wrist x minus front knee x at contact (the hands stand in for the bat; Peploe 2016 ch. 9)."
+    camera: side_on
+    status: "proposed – implemented, not active"
+  advance_distance:
+    definition: "Mid-hip x at contact minus mid-hip x in the stance, in torso lengths (forward travel down the pitch)."
+    camera: side_on
+    status: "proposed – implemented, not active; film wider so the batter stays in frame"
+  contact_behind_body:
+    definition: "Front wrist x minus back hip x at contact; < 0 = ball played beside or behind the body (late)."
+    camera: side_on
+    status: "proposed – implemented, not active; wrist used as a stand-in for the bat"
+  contact_width:
+    definition: "Sideways distance of the hands from the body at contact (how far the batter reached for a wide ball)."
+    camera: front_on
+    status: "proposed – needs the front-on camera; not built"
+
+classifier:
+  # The user picks the shot once per session; every clip inherits it. The frozen classifier only
+  # gives a "did you mean…?" hint (at or above this confidence, chosen on val for >= 85 % val
+  # precision; see docs/final_results.md) and a top-2 one-tap list. It never overrides the user.
+  confidence_threshold: 0.945
+  # Classifier class -> coaching shot. The classifier has no drive class, so front_foot_drive
+  # can only ever be chosen by the user. Hints only ever suggest ACTIVE shots (report.shot_hint).
+  # Note: CricShot10k "defensive" includes back-foot defence, and "down_the_wicket" looks like a
+  # direction label (docs/experiments.md label audit), not necessarily the advance-to-spin footwork.
+  class_to_shot:
+    defensive: forward_defensive
+    down_the_wicket: down_the_wicket
+    flick: flick
+    hook: hook
+    late_cut: late_cut
+    lofted: lofted
+    pull: pull
+    square_cut: square_cut
+
+# `show` controls what each tier sees in reports and in the CoachMe app. Add e.g. contact_frame or
+# check_list to the free list to give free users more.
+tiers:
+  free:
+    show: [shot_tag, overall_score, top_correction]
+    max_corrections: 1
+    max_clips_per_week: 5
+    drills: false
+    progress: false
+  premium:
+    show: [shot_tag, overall_score, all_corrections, drills, metrics, check_list, contact_frame, skeleton_preview,
+           weekly_progress, monthly_trend]
+    max_corrections: null
+    max_clips_per_week: null
+    drills: true
+    progress: true
+
+shots:
+  forward_defensive:
+    name: "Forward defensive"
+    active: true
+    camera_mode: side_on
+    rulebook: docs/rulebook/forward_defensive.md
+    checks:
+      - id: head_over_knee
+        label: "Head over front knee"
+        metric: head_over_front_knee
+        good_range: [-0.10, 0.40]        # PLACEHOLDER – to be set by a coach
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["By analogy only (front-foot drive, not the defensive): Taliep 2008 Table 2.4, head further forward at contact in skilled batters, 304 ± 59 vs 193 ± 102 mm, P = 0.003"]
+        priority: 1
+        tier: free
+        message_fail: "Your head was not over your front knee at contact."
+        message_low: "Your head was behind your front knee at contact. Get your head further forward, over the ball."
+        message_high: "Your head was well ahead of your front knee at contact, which can mean overbalancing forward."
+        message_pass: "Head well forward over the front knee at contact."
+        drill: "PLACEHOLDER drill – coach to confirm: shadow forward defensives, freezing at contact to check the head is over the front knee."
+      - id: head_still
+        label: "Head still"
+        metric: head_vertical_movement
+        good_range: [null, 0.25]         # PLACEHOLDER – to be set by a coach
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        priority: 2
+        tier: free
+        message_fail: "Your head moved up and down a lot between backlift and contact. Try to keep your eye level steady."
+        message_pass: "Head level stayed steady into contact."
+        drill: "PLACEHOLDER drill – coach to confirm: slow throw-downs, concentrating on keeping the eyes level through the shot."
+      - id: front_knee_bend
+        label: "Front knee bend"
+        metric: front_knee_angle
+        good_range: [100, 160]           # PLACEHOLDER – to be set by a coach
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        priority: 3
+        tier: premium
+        message_fail: "Your front knee bend at contact was outside the target range."
+        message_low: "Your front knee was very bent at contact."
+        message_high: "Your front leg was close to straight at contact. Bend the front knee more."
+        message_pass: "Front knee bend at contact in the target range."
+        drill: "PLACEHOLDER drill – coach to confirm: front-foot stride drill onto a marker, holding the position at contact."
+      - id: stride
+        label: "Stride length"
+        metric: stride_length
+        good_range: [0.6, null]          # PLACEHOLDER – to be set by a coach
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        priority: 4
+        tier: premium
+        message_fail: "Your front-foot stride was short."
+        message_pass: "Front-foot stride length in the target range."
+        drill: "PLACEHOLDER drill – coach to confirm: stride to a cone placed in front of the crease."
+        measurable_side_on: yes
+        evidence: ["By analogy only (front-foot drive): Taliep 2008 §2.4.6, stride length did not differ by skill, 910 ± 30 vs 890 ± 320 mm, P = 0.65"]
+      - id: balanced_finish
+        label: "Balanced finish"
+        metric: finish_balance
+        good_range: [null, 0.08]         # PLACEHOLDER – to be set by a coach
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        priority: 5
+        tier: premium
+        message_fail: "You were still moving at the end of the shot. Hold the finish position."
+        message_pass: "Steady, balanced finish."
+        drill: "PLACEHOLDER drill – coach to confirm: hold the finish for a count of three after every shot."
+    proposed_checks:
+      - id: trigger_movement
+        label: "Preparatory foot movement before the stride"
+        metric: trigger_movement
+        good_range: [null, null]
+        suggested_start: "Present (1). Taliep 2008 §2.4.3: 70% of skilled vs 20% of less-skilled batters (front-foot off-drive; by analogy for the defensive). Awaiting coach approval."
+        measurable_side_on: partly
+        evidence: ["Taliep 2008 §2.4.3 and §2.5.3: 70% vs 20%; 71% of triggers were back foot back and across"]
+      - id: stride_timing
+        label: "Stride timing"
+        metric: stride_onset_to_contact
+        good_range: [null, null]
+        suggested_start: "None usable yet. Taliep 2008 §2.4.6 timed stride onset from ball release (skilled 0.24 ± 0.10 s vs 0.16 ± 0.15 s, P = 0.101, not significant); CoachMe times from contact."
+        measurable_side_on: partly
+        evidence: ["Taliep 2008 §2.4.6 (drive, not significant)", "Peploe, King & Harland 2014 (abstract): stride timing changes with delivery method"]
+
+  front_foot_drive:
+    name: "Front-foot drive"
+    active: true
+    camera_mode: side_on
+    rulebook: docs/rulebook/front_foot_drive.md
+    checks:
+      - id: head_over_knee
+        label: "Head over front knee"
+        metric: head_over_front_knee
+        good_range: [-0.10, 0.40]        # PLACEHOLDER – to be set by a coach
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["Taliep 2008 Table 2.4: head further forward of the centre base point at predicted contact in skilled batters, 304 ± 59 vs 193 ± 102 mm, P = 0.003 (different reference point from this metric; see proposed head_forward_of_base)", "Peploe 2016 thesis §5.2.6 (29 elite batters, bowling machine): at impact the point between the eyes was 0.081 ± 0.123 m and the front knee 0.078 ± 0.043 m behind the front foot, i.e. head and front knee level on average"]
+        suggested_start: "About 0.0 torso lengths (head level with the front knee), from Peploe 2016 §5.2.6: eyes 0.081 m vs knee 0.078 m behind the front foot at impact, elite batters vs a bowling machine. APPROXIMATE (3D metres → 2D torso lengths, eyes vs MediaPipe nose). Awaiting coach approval; not used automatically."
+        priority: 1
+        tier: free
+        message_fail: "Your head was not over your front knee at contact."
+        message_low: "Your head was behind your front knee at contact. Lead with the head towards the ball."
+        message_high: "Your head was well ahead of your front knee at contact, which can mean overbalancing forward."
+        message_pass: "Head well forward over the front knee at contact."
+        drill: "PLACEHOLDER drill – coach to confirm: drop-feed drives, freezing at contact to check head position."
+      - id: high_front_elbow
+        label: "High front elbow"
+        metric: front_elbow_height
+        good_range: [0.0, null]          # PLACEHOLDER – to be set by a coach
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        priority: 2
+        tier: free
+        message_fail: "Your front elbow was below your hands at contact. Lead with a high front elbow."
+        message_pass: "High front elbow at contact."
+        drill: "PLACEHOLDER drill – coach to confirm: top-hand-only drives to feel the front elbow leading."
+      - id: head_still
+        label: "Head still"
+        metric: head_vertical_movement
+        good_range: [null, 0.25]         # PLACEHOLDER – to be set by a coach
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        priority: 3
+        tier: premium
+        message_fail: "Your head moved up and down a lot between backlift and contact."
+        message_pass: "Head level stayed steady into contact."
+        drill: "PLACEHOLDER drill – coach to confirm: throw-downs focusing on still, level eyes."
+      - id: stride
+        label: "Stride length"
+        metric: stride_length
+        good_range: [0.7, null]          # PLACEHOLDER – to be set by a coach
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        priority: 4
+        tier: premium
+        message_fail: "Your front-foot stride towards the ball was short."
+        message_pass: "Front-foot stride length in the target range."
+        drill: "PLACEHOLDER drill – coach to confirm: stride to a cone placed at the pitch of the ball."
+        measurable_side_on: yes
+        evidence: ["Taliep 2008 §2.4.6: stride length did not separate skill, 910 ± 30 vs 890 ± 320 mm, P = 0.65 (toe-to-toe distance, 3D; this metric is ankle travel)", "Peploe 2016 §5.2.5: stride 0.396 ± 0.125 m, base length at stride end 0.867 ± 0.114 m (29 elite batters, bowling machine); §5.2.9 Q4: longer strides to wider balls (r = 0.433)", "Peploe 2016 §8.4.1: shorter stride against bowlers than against the bowling machine or Sidearm"]
+        suggested_start: "About 0.76 ± 0.24 torso lengths: Peploe 2016 §5.2.5 stride 0.396 ± 0.125 m ÷ torso ≈ 0.52 m (0.288 × mean height 1.80 m, Winter 2009 segment ratios). APPROXIMATE, bowling machine only (shorter against bowlers). Awaiting coach approval; not used automatically."
+      - id: balanced_finish
+        label: "Balanced finish"
+        metric: finish_balance
+        good_range: [null, 0.10]         # PLACEHOLDER – to be set by a coach
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        priority: 5
+        tier: premium
+        message_fail: "You were off balance at the end of the shot. Finish with your weight on the front foot."
+        message_pass: "Balanced finish."
+        drill: "PLACEHOLDER drill – coach to confirm: hold the follow-through for a count of three."
+        measurable_side_on: yes
+        evidence: ["Taliep 2008 §2.4.9: all skilled and 70% of less-skilled batters used a checked follow-through (both styles are coached as correct)"]
+    proposed_checks:
+      - id: head_forward_of_base
+        label: "Head forward of the base at contact"
+        metric: head_forward_of_base
+        good_range: [null, null]
+        suggested_start: "ROUGH torso-length equivalent, approximate, from shadow strokes: skilled ≈ 0.59 ± 0.11 torso lengths forward of the base at contact (less-skilled ≈ 0.39 ± 0.20). From Taliep 2008 Table 2.4 (304 ± 59 vs 193 ± 102 mm) ÷ torso length = 0.288 × group mean height (179.1 cm → 516 mm; 173.6 cm → 500 mm; Winter 2009 ratios). The helmet marker vs MediaPipe nose difference is not corrected. Only a starting point; real thresholds come from our rated clips. Awaiting coach approval."
+        measurable_side_on: yes
+        evidence: ["Taliep 2008 Table 2.4 (P = 0.003); also further forward at the top of the backlift, 207 ± 88 vs 130 ± 68 mm, P = 0.049"]
+      - id: trigger_movement
+        label: "Preparatory foot movement before the stride"
+        metric: trigger_movement
+        good_range: [null, null]
+        suggested_start: "Present (some movement before the stride). Taliep 2008 §2.4.3: 70% of skilled vs 20% of less-skilled batters. But Peploe 2016 §5.2.3: only 15 of 29 elite batters used a trigger against a bowling machine, so 'no trigger' is not a fault on its own. Awaiting coach approval."
+        measurable_side_on: partly
+        evidence: ["Taliep 2008 §2.4.3: 70% vs 20%; 71% of triggers were back foot back and across towards off stump; Stuelcken et al. 2005 (cited by Taliep): over 70% of skilled batters", "Peploe 2016 §5.2.3: 15/29 elite batters (52%) used a trigger, in six different patterns"]
+      - id: stride_timing
+        label: "Stride timing"
+        metric: stride_onset_to_contact
+        good_range: [null, null]
+        suggested_start: "Stride starts ≈ 0.38–0.45 s before contact, depending on delivery (Peploe et al. 2014 §3.2: bowler 0.383 ± 0.073 s, bowling machine 0.399 ± 0.062 s, Sidearm 0.450 ± 0.05 s; elite batters). Compare only within one delivery type. Measured directly in seconds, no conversion. Awaiting coach approval."
+        measurable_side_on: yes
+        evidence: ["Peploe, King & Harland 2014 §3.2 (full text): stride onset before impact by delivery method; Sidearm earlier than bowler, F(1.79, 16.1) = 7.235, p < 0.05", "Peploe 2016 §5.2.2: stride starts 0.132 ± 0.058 s after release, lasts 0.357 ± 0.067 s (so ≈ 0.415 s before impact)", "Taliep 2008 §2.4.6: onset after release 0.24 vs 0.16 s, not significant"]
+      - id: stride_land_timing
+        label: "Front foot down before contact"
+        metric: stride_land_to_contact
+        good_range: [null, null]
+        suggested_start: "Front foot lands ≈ 0.06–0.09 s before contact (Peploe 2014 §3.2: bowler 0.070 ± 0.030 s, machine 0.065 ± 0.034 s, Sidearm 0.086–0.094 s; Peploe 2016 §5.2.2: 0.058 ± 0.050 s; Stretch 1998 0.06 s and Stuelcken 2005 0.05 s cited there). Peploe times foot-flat; CoachMe uses 90 % of ankle travel, so expect a small offset. Awaiting coach approval."
+        measurable_side_on: yes
+        evidence: ["Peploe 2014 §3.2", "Peploe 2016 §5.2.2 and §5.2.9 Q2: foot landing is coupled to ball bounce (mean gap 0.023 ± 0.056 s) more than to the downswing"]
+      - id: downswing_time
+        label: "Downswing time"
+        metric: downswing_duration
+        good_range: [null, null]
+        suggested_start: "≈ 0.19 ± 0.03 s from the top of the backlift to contact (Peploe 2016 §5.2.2: downswing began 0.186 ± 0.032 s before impact; Stuelcken et al. 2005, cited there: 0.160 ± 0.020 s in matches). Very consistent across elite batters. Awaiting coach approval."
+        measurable_side_on: yes
+        evidence: ["Peploe 2016 §5.2.2; ch. 7: the start of the downswing is the least variable event"]
+      - id: front_elbow_angle
+        label: "Front elbow angle at contact"
+        metric: lead_elbow_angle
+        good_range: [null, null]
+        suggested_start: "≈ 124 ± 17° (Peploe 2016 §5.2.6: front elbow extended 11 ± 16° in the downswing to 124 ± 17° at impact; bowling machine). 2D angles are foreshortened when the arm points at the camera. Awaiting coach approval."
+        measurable_side_on: partly
+        evidence: ["Peploe 2016 §5.2.6", "Peploe 2016 §8.4.1: a trend to less front elbow extension against the bowling machine than against bowlers"]
+
+  # ════════════════════════════════════════════════════════════════════════════════════════════
+  # INACTIVE SHOTS – hidden from players and never evaluated until (1) a coach approves the checks,
+  # ranges, messages and drills, and (2) every metric they use is implemented in coaching/metrics.py.
+  # Every range is [null, null] = not set. No research evidence exists for these shots' specific
+  # kinematics unless an `evidence` line says otherwise (docs/research_findings.md, coverage table).
+  # ════════════════════════════════════════════════════════════════════════════════════════════
+
+  pull:
+    name: "Pull"
+    active: false
+    camera_mode: front_on
+    rulebook: docs/rulebook/pull.md
+    family: back_foot
+    checks:
+      - id: back_foot_back
+        label: "Back foot moves back"
+        metric: back_foot_travel
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: partly
+        evidence: ["Peploe 2016 §5.3.5 (27 elite batters, bowling machine): only 16 of 27 moved the back foot back (13 back then swivelled, 2 back without swivelling, 1 back and jumped); 6 swivelled without moving back, 4 stood still, 1 stepped forward. So a back-foot step is common but not universal among elite batters."]
+        suggested_start: "None as a pass/fail rule: elite batters split between stepping back and swivelling on the spot (Peploe 2016 §5.3.5). A coach should decide whether this check stays. If it does, the side-on value is how far the back ankle moved back (torso lengths). Awaiting coach approval."
+        priority: 1
+        tier: free
+        message_fail: "Your back foot didn't move back to make room for the short ball."
+        message_pass: "Good back-foot movement."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_inside_line
+        label: "Head inside the line of the ball"
+        metric: head_lateral_offset
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: "no (needs a front-on camera)"
+        evidence: ["Peploe 2016 §5.3.6: at impact the bat was on average 0.286 ± 0.131 m outside the line of the head (towards off) and 0.588 ± 0.110 m in front of it, against the coaching-manual advice to hit near the line of the head (MCC 1987) or just outside it (Woolmer 2008)", "Peploe 2016 §5.3.3: at ball release the eyes were 0.058 ± 0.069 m outside middle stump"]
+        suggested_start: "No target: elite batters did not hit on the line of the head on average (bat 0.29 m outside it at impact, Peploe 2016 §5.3.6). Needs a front-on camera. Awaiting coach approval."
+        camera_needed: front_on
+        priority: 2
+        tier: free
+        message_fail: "Your head was in line with the ball at contact rather than inside it."
+        message_pass: "Head inside the line of the ball."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_still
+        label: "Head still"
+        metric: head_vertical_movement
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["Peploe 2016 §5.3.5: from the start of weight transfer to impact the head moved 0.289 ± 0.102 m back and 0.162 ± 0.090 m UP (knees and hips extend, thorax goes from -37° to +4°), so a vertical head-still check does not fit the pull as written"]
+        suggested_start: "None: the head rises ≈ 0.16 m (≈ 0.3 torso lengths) in elite pulls, so head height is expected to change. Replace with head_forward_travel (proposed below) unless a coach decides otherwise."
+        priority: 3
+        tier: premium
+        message_fail: "Your head moved up and down a lot into contact."
+        message_pass: "Head level stayed steady."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: rotation
+        label: "Hip and shoulder rotation"
+        metric: hip_shoulder_separation
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: partly
+        evidence: ["Peploe 2016 §5.3.4 and §5.3.6: Z-factor (pelvis–thorax separation, transverse) 8 ± 5° at the top of the backswing, maximum 10 ± 5° at 0.163 ± 0.044 s before impact, then -9 ± 7° at impact (thorax ahead of pelvis)", "Peploe 2016 §5.3.6, Table 5.2: little evidence of a proximal-to-distal kinetic chain in the pull, unlike the drive"]
+        suggested_start: "Maximum separation ≈ 10 ± 5° (Peploe 2016 §5.3.6). Needs a front-on camera or 3D. Awaiting coach approval."
+        camera_needed: front_on
+        priority: 4
+        tier: premium
+        message_fail: "You didn't rotate your hips and shoulders through the shot."
+        message_pass: "Good rotation through the shot."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: balanced_finish
+        label: "Balanced finish"
+        metric: finish_balance
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["Peploe 2016 §5.3.7: most batters swivelled on the back foot in the follow-through"]
+        priority: 5
+        tier: premium
+        message_fail: "You were off balance at the end of the shot."
+        message_pass: "Balanced finish."
+        drill: "PLACEHOLDER drill – coach to confirm."
+    proposed_checks:
+      - id: trigger_movement
+        label: "Preparatory foot movement"
+        metric: trigger_movement
+        good_range: [null, null]
+        suggested_start: "Common, not required: 18 of 27 elite batters used a trigger before pulling (7 forward press, 5 back then press, 4 back and across with both feet, 1 back foot forward then press, 1 back foot back only; Peploe 2016 §5.3.3). Awaiting coach approval."
+        measurable_side_on: partly
+        evidence: ["Peploe 2016 §5.3.3"]
+      - id: head_goes_back
+        label: "Head and weight go back"
+        metric: head_forward_travel
+        good_range: [null, null]
+        suggested_start: "Head travels back ≈ 0.56 ± 0.20 torso lengths (Peploe 2016 §5.3.5: 0.289 ± 0.102 m ÷ torso ≈ 0.52 m). APPROXIMATE, bowling machine. Centre of mass 0.160 ± 0.073 m back; eyes 0.288 ± 0.110 m behind the front foot at impact. Against the coaching manuals, which keep the weight forward (§5.3.6). Awaiting coach approval."
+        measurable_side_on: yes
+        evidence: ["Peploe 2016 §5.3.5, §5.3.6", "Peploe 2016 §8.4.2: head and centre of mass moved further back against the Sidearm than against bowlers"]
+      - id: front_knee_at_impact
+        label: "Front leg braced at impact"
+        metric: front_knee_angle
+        good_range: [null, null]
+        suggested_start: "Front knee ≈ 165 ± 13° at impact, back knee 151 ± 13° (Peploe 2016 §5.3.6; bowling machine). Awaiting coach approval."
+        measurable_side_on: yes
+        evidence: ["Peploe 2016 §5.3.6"]
+      - id: arms_extend
+        label: "Arms extend into contact"
+        metric: lead_elbow_angle
+        good_range: [null, null]
+        suggested_start: "Front elbow ≈ 140 ± 21° at impact after extending 27 ± 20° in the downswing; back elbow 127 ± 17° (Peploe 2016 §5.3.6). More extension against the bowling machine and Sidearm than against bowlers (§8.4.2). Awaiting coach approval."
+        measurable_side_on: partly
+        evidence: ["Peploe 2016 §5.3.6", "Peploe 2016 §8.4.2"]
+      - id: downswing_time
+        label: "Downswing time"
+        metric: downswing_duration
+        good_range: [null, null]
+        suggested_start: "≈ 0.21 ± 0.03 s (Peploe 2016 §5.3.2: downswing began 0.208 ± 0.029 s before impact). Awaiting coach approval."
+        measurable_side_on: yes
+        evidence: ["Peploe 2016 §5.3.2"]
+
+  hook:
+    name: "Hook"
+    active: false
+    camera_mode: front_on
+    rulebook: docs/rulebook/hook.md
+    family: back_foot
+    safety: "Helmet mandatory for every hook clip (filming and data collection)."
+    checks:
+      - id: back_foot_back
+        label: "Back foot moves back and across"
+        metric: back_foot_travel
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: partly
+        evidence: ["None found for the hook. By analogy only: the pull findings in Peploe 2016 §5.3 (see the pull entry)"]
+        priority: 1
+        tier: free
+        message_fail: "Your back foot didn't move back and across."
+        message_pass: "Good back-foot movement."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_inside_line
+        label: "Head inside the line of the ball"
+        metric: head_lateral_offset
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: "no (needs a front-on camera)"
+        evidence: ["None found for the hook. By analogy only: the pull findings in Peploe 2016 §5.3 (see the pull entry)"]
+        priority: 2
+        tier: free
+        message_fail: "Your head was in the line of the ball. Get it inside the line."
+        message_pass: "Head inside the line of the ball."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_still
+        label: "Head still"
+        metric: head_vertical_movement
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the hook. By analogy only: the pull findings in Peploe 2016 §5.3 (see the pull entry)"]
+        priority: 3
+        tier: premium
+        message_fail: "Your head moved a lot into contact."
+        message_pass: "Head steady into contact."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: rotation
+        label: "Hip and shoulder rotation"
+        metric: hip_shoulder_separation
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: partly
+        evidence: ["None found for the hook. By analogy only: the pull findings in Peploe 2016 §5.3 (see the pull entry)"]
+        priority: 4
+        tier: premium
+        message_fail: "You didn't rotate through the shot."
+        message_pass: "Good rotation through the shot."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: balanced_finish
+        label: "Balanced finish"
+        metric: finish_balance
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the hook. By analogy only: the pull findings in Peploe 2016 §5.3 (see the pull entry)"]
+        priority: 5
+        tier: premium
+        message_fail: "You fell away at the end of the shot."
+        message_pass: "Balanced finish."
+        drill: "PLACEHOLDER drill – coach to confirm."
+
+  square_cut:
+    name: "Square cut"
+    active: false
+    camera_mode: front_on
+    rulebook: docs/rulebook/square_cut.md
+    family: back_foot
+    checks:
+      - id: back_foot_back_across
+        label: "Back foot back and across"
+        metric: back_foot_travel
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: partly
+        evidence: ["None found for the cut"]
+        priority: 1
+        tier: free
+        message_fail: "Your back foot didn't move back and across towards the line of the ball."
+        message_pass: "Good back-and-across movement."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_over_back_foot
+        label: "Weight and head over the back foot"
+        metric: head_over_back_foot
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the cut"]
+        priority: 2
+        tier: free
+        message_fail: "Your head wasn't over your back foot at contact."
+        message_pass: "Head over the back foot at contact."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: arms_extend
+        label: "Arms extend to the ball"
+        metric: lead_elbow_angle
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: partly
+        evidence: ["None found for the cut"]
+        priority: 3
+        tier: premium
+        message_fail: "Your arms were cramped at contact."
+        message_pass: "Arms extended through the ball."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_still
+        label: "Head still"
+        metric: head_vertical_movement
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the cut"]
+        priority: 4
+        tier: premium
+        message_fail: "Your head moved a lot into contact."
+        message_pass: "Head steady into contact."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: balanced_finish
+        label: "Balanced finish"
+        metric: finish_balance
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the cut"]
+        priority: 5
+        tier: premium
+        message_fail: "You were off balance at the end of the shot."
+        message_pass: "Balanced finish."
+        drill: "PLACEHOLDER drill – coach to confirm."
+
+  late_cut:
+    name: "Late cut"
+    active: false
+    camera_mode: front_on
+    rulebook: docs/rulebook/late_cut.md
+    family: back_foot
+    checks:
+      - id: back_foot_back_across
+        label: "Back foot back and across"
+        metric: back_foot_travel
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: partly
+        evidence: ["None found for the late cut"]
+        priority: 1
+        tier: free
+        message_fail: "Your back foot didn't move back and across."
+        message_pass: "Good back-and-across movement."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: late_contact
+        label: "Ball played late, beside the body"
+        metric: contact_behind_body
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: partly
+        evidence: ["None found for the late cut"]
+        priority: 2
+        tier: free
+        message_fail: "You played the ball too early, in front of your body."
+        message_pass: "Ball played late, beside the body."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_over_back_foot
+        label: "Head over the back foot"
+        metric: head_over_back_foot
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the late cut"]
+        priority: 3
+        tier: premium
+        message_fail: "Your head wasn't over your back foot at contact."
+        message_pass: "Head over the back foot."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_still
+        label: "Head still"
+        metric: head_vertical_movement
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the late cut"]
+        priority: 4
+        tier: premium
+        message_fail: "Your head moved a lot into contact."
+        message_pass: "Head steady into contact."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: balanced_finish
+        label: "Balanced finish"
+        metric: finish_balance
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the late cut"]
+        priority: 5
+        tier: premium
+        message_fail: "You were off balance at the end of the shot."
+        message_pass: "Balanced finish."
+        drill: "PLACEHOLDER drill – coach to confirm."
+
+  lofted:
+    name: "Lofted shot"
+    active: false
+    camera_mode: side_on
+    rulebook: docs/rulebook/lofted.md
+    family: power
+    checks:
+      - id: lead_elbow_extension
+        label: "Front arm extends through the swing"
+        metric: lead_elbow_extension
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: partly
+        evidence: ["Peploe et al. 2019 Table 6 (20 batters, international to club, bowling machine, range hitting): X-factor at downswing start + lead elbow extension + wrist uncocking explained 77.7% of maximum bat speed; each extra degree of lead elbow extension ≈ +0.098 m/s (95% CI 0.06–0.14)", "Peploe 2016 §9.3.3.2: front elbow extension added 15.1% of bat-speed variance in the highest ball-speed trials; the thesis suggests an optimum beyond which accuracy suffers (§9.4)"]
+        suggested_start: "No target value is published (the papers give regression slopes, not means). For comparison only: drive 11 ± 16°, pull 27 ± 20° of front elbow extension in the downswing (Peploe 2016 §5.2.6, §5.3.6). Awaiting coach approval."
+        priority: 1
+        tier: free
+        message_fail: "Your front arm stayed bent through the swing, which costs bat speed."
+        message_pass: "Front arm extended through the swing."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: hip_shoulder_separation
+        label: "Hip–shoulder separation at the start of the downswing"
+        metric: hip_shoulder_separation
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: partly
+        evidence: ["Peploe et al. 2019 Table 6: X-factor at the start of the downswing was the best single predictor of maximum bat speed (28.0%); ≈ +0.15 m/s per degree; mean maximum X-factor 25 ± 6° (§4)", "Peploe 2016 §9.3.3.2: maximum Z-factor (same quantity) explained 41.6% of bat speed in the best ball-speed trials"]
+        suggested_start: "Maximum separation ≈ 25 ± 6° (Peploe et al. 2019 §4). Needs a front-on camera or 3D; side-on can't measure it (docs/camera_modes.md). Awaiting coach approval."
+        camera_needed: front_on
+        priority: 2
+        tier: free
+        message_fail: "Your hips and shoulders turned together, with little separation to store power."
+        message_pass: "Good hip–shoulder separation."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: stride
+        label: "Stride to the ball"
+        metric: stride_length
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the lofted shot"]
+        priority: 3
+        tier: premium
+        message_fail: "Your stride towards the ball was short."
+        message_pass: "Good stride to the ball."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_still
+        label: "Head still"
+        metric: head_vertical_movement
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the lofted shot"]
+        priority: 4
+        tier: premium
+        message_fail: "Your head moved a lot into contact."
+        message_pass: "Head steady into contact."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: balanced_finish
+        label: "Balanced finish"
+        metric: finish_balance
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the lofted shot"]
+        priority: 5
+        tier: premium
+        message_fail: "You were off balance at the end of the shot."
+        message_pass: "Balanced finish."
+        drill: "PLACEHOLDER drill – coach to confirm."
+    proposed_checks:
+      - id: contact_out_in_front
+        label: "Contact out in front of the front knee"
+        metric: hands_ahead_of_front_knee
+        good_range: [null, null]
+        suggested_start: "No target value published. Peploe 2016 §9.3.3.1: how far the bat was ahead of the front knee at impact was the best single predictor of bat speed in the highest bat-speed trials (57.7%; +5.9 m/s per metre). CoachMe uses the hands as a stand-in for the bat. Awaiting coach approval."
+        measurable_side_on: yes
+        evidence: ["Peploe 2016 §9.3.3.1, Table 9.5 (87.0% with pelvis angle and bat angle at the top of the backswing and centre-of-mass forward travel)"]
+
+  down_the_wicket:
+    name: "Down the wicket"
+    active: false
+    camera_mode: side_on
+    rulebook: docs/rulebook/down_the_wicket.md
+    family: footwork
+    note: "Coached here as advancing down the pitch to the ball (usually to spin). The CricShot10k label of the same name looks like a direction label (lofted straight), so classifier hints for it are unreliable."
+    checks:
+      - id: advance
+        label: "Moves down the pitch towards the ball"
+        metric: advance_distance
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: "partly (the batter may leave the frame)"
+        evidence: ["None found"]
+        priority: 1
+        tier: free
+        message_fail: "You didn't get far enough down the pitch to reach the pitch of the ball."
+        message_pass: "Good footwork down the pitch."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_still
+        label: "Head level while advancing"
+        metric: head_vertical_movement
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found"]
+        priority: 2
+        tier: free
+        message_fail: "Your head bobbed up and down as you came down the pitch."
+        message_pass: "Head level while advancing."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_over_knee
+        label: "Head over front knee at contact"
+        metric: head_over_front_knee
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for this shot"]
+        priority: 3
+        tier: premium
+        message_fail: "Your head wasn't over your front knee at contact."
+        message_pass: "Head over the front knee at contact."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: balanced_finish
+        label: "Balanced finish"
+        metric: finish_balance
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found"]
+        priority: 4
+        tier: premium
+        message_fail: "You were off balance at the end of the shot."
+        message_pass: "Balanced finish."
+        drill: "PLACEHOLDER drill – coach to confirm."
+
+  flick:
+    name: "Flick"
+    active: false
+    camera_mode: side_on
+    rulebook: docs/rulebook/flick.md
+    family: front_foot
+    checks:
+      - id: head_over_knee
+        label: "Head over front knee"
+        metric: head_over_front_knee
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["By analogy only (front-foot drive): Taliep 2008 Table 2.4"]
+        priority: 1
+        tier: free
+        message_fail: "Your head wasn't over your front knee at contact."
+        message_pass: "Head over the front knee at contact."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: head_still
+        label: "Head still"
+        metric: head_vertical_movement
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the flick"]
+        priority: 2
+        tier: free
+        message_fail: "Your head moved a lot into contact."
+        message_pass: "Head steady into contact."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: front_knee_bend
+        label: "Front knee bend"
+        metric: front_knee_angle
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the flick"]
+        priority: 3
+        tier: premium
+        message_fail: "Your front knee bend at contact was outside the target range."
+        message_pass: "Front knee bend in the target range."
+        drill: "PLACEHOLDER drill – coach to confirm."
+      - id: balanced_finish
+        label: "Balanced finish"
+        metric: finish_balance
+        good_range: [null, null]
+        threshold_status: "PLACEHOLDER – to be set by a coach"
+        measurable_side_on: yes
+        evidence: ["None found for the flick"]
+        priority: 4
+        tier: premium
+        message_fail: "You fell over to the off side at the end of the shot."
+        message_pass: "Balanced finish."
+        drill: "PLACEHOLDER drill – coach to confirm."

@@ -1,0 +1,37 @@
+C=0.01  train=79.9% val=57.6% macro_f1=0.552 iterations=71
+C=0.1   train=93.9% val=58.4% macro_f1=0.545 iterations=91
+C=1.0   train=99.8% val=56.5% macro_f1=0.507 iterations=129
+
+Selected C=0.1: train 93.9%, val 58.4%, gap 35.6 pts
+
+                 precision    recall  f1-score   support
+
+      defensive      0.667     0.651     0.659        86
+down_the_wicket      0.605     0.719     0.657       128
+          flick      0.757     0.632     0.689       133
+           hook      0.500     0.579     0.537        76
+       late_cut      0.279     0.432     0.339        44
+         lofted      0.685     0.562     0.618       306
+           pull      0.354     0.397     0.374        73
+     square_cut      0.448     0.542     0.491        48
+
+       accuracy                          0.584       894
+      macro avg      0.537     0.564     0.545       894
+   weighted avg      0.607     0.584     0.590       894
+
+Confusion matrix (rows=true, cols=predicted; order as above):
+[[ 56   2  10   0   8   1   4   5]
+ [  1  92   1   0   3  26   3   2]
+ [ 14   3  84   2  11  11   3   5]
+ [  1   0   0  44   0  15  13   3]
+ [  7   3   4   0  19   5   4   2]
+ [  3  48   6  28  16 172  24   9]
+ [  2   4   4  10   3  15  29   6]
+ [  0   0   2   4   8   6   2  26]]
+
+Top confusions:
+  lofted -> down_the_wicket: 48
+  lofted -> hook: 28
+  down_the_wicket -> lofted: 26
+  lofted -> pull: 24
+  lofted -> late_cut: 16

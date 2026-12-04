@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; padding: 0; }
+  #root { height: 100%; }
+  html { font-family: 'Inter', 'DM Sans', system-ui, sans-serif; }
+  body {
+    background-color: #0B0F19;
+    color: #DDE8F8;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4,h5,h6 { font-family: 'Rajdhani', 'Space Grotesk', sans-serif; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #141928; }
+  ::-webkit-scrollbar-thumb { background: #2B3A55; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #7A90B4; }
+}
+
+@layer utilities {
+  .glow-pitch { box-shadow: 0 0 20px rgba(52,216,126,0.15); }
+  .glow-sky   { box-shadow: 0 0 20px rgba(94,173,245,0.15); }
+  .glow-ball  { box-shadow: 0 0 20px rgba(240,97,74,0.15); }
+  .text-gradient-pitch {
+    background: linear-gradient(135deg, #34D87E, #5EADF5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .card {
+    @apply bg-surface border border-border rounded-lg;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-muted/50 hover:shadow-lg;
+  }
+  .btn-primary {
+    @apply bg-pitch text-bg font-semibold px-5 py-2.5 rounded-lg text-sm
+           hover:bg-pitch/90 transition-colors duration-150 inline-flex items-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-surface2 text-fg border border-border font-medium px-5 py-2.5 rounded-lg text-sm
+           hover:bg-border transition-colors duration-150 inline-flex items-center gap-2;
+  }
+  .badge {
+    @apply text-xs font-medium px-2 py-0.5 rounded-full border;
+  }
+  .section-label {
+    @apply text-xs font-semibold tracking-widest uppercase text-muted;
+  }
+}

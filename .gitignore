@@ -1,0 +1,48 @@
+# Datasets, research PDFs, uploads and local databases (large and/or licence-restricted)
+data/
+
+# Trained checkpoints and downloaded model weights
+models/
+checkpoints/
+*.pt
+*.pth
+*.task
+*.onnx
+*.h5
+*.npy
+*.ckpt
+
+# UJ AQA guideline frames: broadcast footage, no licence
+docs/eval/uj_aqa_samples/*.png
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Training side-products
+catboost_info/
+
+# Node / frontend build
+node_modules/
+frontend/dist/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+.claude/settings.local.json

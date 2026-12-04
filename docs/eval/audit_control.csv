@@ -1,0 +1,41 @@
+clip_path,video_id,true_label,true_merged,predicted,p_down_the_wicket,p_lofted
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid384_12.avi,vid384,down_the_wicket,down_the_wicket,down_the_wicket,0.304,0.285
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid476_8.avi,vid476,lofted_offside,lofted,lofted,0.114,0.529
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid431_34.avi,vid431,down_the_wicket,down_the_wicket,down_the_wicket,0.755,0.017
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid330_30.avi,vid330,lofted_legside,lofted,lofted,0.016,0.513
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid437_44.avi,vid437,lofted_legside,lofted,flick,0.021,0.011
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid118_13.avi,vid118,lofted_offside,lofted,lofted,0.013,0.747
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid504_36.avi,vid504,lofted_legside,lofted,lofted,0.021,0.692
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid92_36.avi,vid92,lofted_offside,lofted,lofted,0.021,0.727
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid431_8.avi,vid431,down_the_wicket,down_the_wicket,down_the_wicket,0.899,0.004
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid352_6.avi,vid352,lofted_legside,lofted,lofted,0.023,0.769
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid341_18.avi,vid341,lofted_offside,lofted,lofted,0.098,0.442
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid428_11.avi,vid428,down_the_wicket,down_the_wicket,down_the_wicket,0.633,0.081
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid465_24.avi,vid465,lofted_legside,lofted,lofted,0.02,0.76
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid504_38.avi,vid504,lofted_legside,lofted,lofted,0.02,0.669
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid472_15.avi,vid472,lofted_offside,lofted,lofted,0.19,0.429
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid466_15.avi,vid466,lofted_legside,lofted,lofted,0.021,0.743
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid428_51.avi,vid428,down_the_wicket,down_the_wicket,down_the_wicket,0.424,0.184
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid466_1.avi,vid466,down_the_wicket,down_the_wicket,down_the_wicket,0.845,0.008
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid490_12.avi,vid490,down_the_wicket,down_the_wicket,down_the_wicket,0.759,0.021
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid34_42.avi,vid34,lofted_offside,lofted,lofted,0.03,0.737
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid517_8.avi,vid517,lofted_offside,lofted,flick,0.008,0.02
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid357_11.avi,vid357,lofted_offside,lofted,lofted,0.064,0.543
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid56_86.avi,vid56,lofted_legside,lofted,lofted,0.025,0.767
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid148_43.avi,vid148,lofted_legside,lofted,lofted,0.012,0.794
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid53_30.avi,vid53,down_the_wicket,down_the_wicket,flick,0.04,0.004
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid364_47.avi,vid364,lofted_offside,lofted,lofted,0.027,0.567
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid455_55.avi,vid455,down_the_wicket,down_the_wicket,down_the_wicket,0.496,0.011
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid476_36.avi,vid476,down_the_wicket,down_the_wicket,down_the_wicket,0.846,0.01
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid53_40.avi,vid53,down_the_wicket,down_the_wicket,down_the_wicket,0.437,0.188
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Offside\Lofted Offside\vid359_36.avi,vid359,lofted_offside,lofted,lofted,0.044,0.336
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid431_6.avi,vid431,down_the_wicket,down_the_wicket,down_the_wicket,0.73,0.047
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid109_30.avi,vid109,down_the_wicket,down_the_wicket,down_the_wicket,0.893,0.004
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid428_61.avi,vid428,down_the_wicket,down_the_wicket,down_the_wicket,0.695,0.032
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid1_18.avi,vid1,down_the_wicket,down_the_wicket,down_the_wicket,0.897,0.003
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid75_15.avi,vid75,down_the_wicket,down_the_wicket,late_cut,0.011,0.001
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid437_61.avi,vid437,down_the_wicket,down_the_wicket,down_the_wicket,0.794,0.015
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid455_32.avi,vid455,down_the_wicket,down_the_wicket,down_the_wicket,0.844,0.006
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid99_3.avi,vid99,down_the_wicket,down_the_wicket,down_the_wicket,0.827,0.011
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Down The Wicket\Down The Wicket\vid437_13.avi,vid437,down_the_wicket,down_the_wicket,down_the_wicket,0.414,0.104
+C:\Users\monis\Documents\My projects\Cricket\cricket_analysis\data\CricShot10k-main\CricShot10k-main\Lofted Legside\Lofted Legside\vid428_1.avi,vid428,lofted_legside,lofted,pull,0.012,0.014

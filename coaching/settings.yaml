@@ -1,0 +1,18 @@
+# CricVision coaching engine settings.
+
+# MediaPipe pose model: lite | full | heavy. Larger models are slower and may be more accurate.
+# Keep lite as the default until scripts/compare_pose_models.py has been run on phone clips.
+pose_model: lite
+pose_models:
+  lite: pose_landmarker_lite.task                    # repo root (already present)
+  full: models/mediapipe/pose_landmarker_full.task   # free download from Google (MediaPipe)
+  heavy: models/mediapipe/pose_landmarker_heavy.task
+
+# "Can't analyse" guard (report.py). When any check trips, the report gives no corrections.
+guard:
+  min_contact_fraction: 0.15     # contact in the first 15 % of the clip -> can't analyse
+  max_low_visibility_fraction: 0.20
+  low_visibility_threshold: 0.5  # a frame is low-visibility if pose is missing or key joints average below this
+
+# Progress tracking database.
+database: data/cricvision.db

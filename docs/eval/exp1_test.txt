@@ -1,0 +1,48 @@
+﻿
+
+Checkpoint : models\exp1_split_by_video\split_by_video_best.pt
+Saved epoch: 16   Val acc (training): 41.7%
+Device     : cpu
+Model arch : hidden=256  layers=2  input_dim=222  classes=8
+
+Test clips : 894
+
+Overall accuracy : 40.6%  (363/894)
+Overall loss     : 1.6895
+
+Class                  Samples Correct     Acc       Prec   Recall       F1
+───────────────────────────────────────────────────────────────────────────
+hook                        76      57  75.0%      0.456    0.750    0.567
+lofted                     306     104  34.0%      0.646    0.340    0.445
+down_the_wicket            127      64  50.4%      0.374    0.504    0.430
+defensive                   86      37  43.0%      0.416    0.430    0.423
+flick                      134      54  40.3%      0.439    0.403    0.420
+square_cut                  49      19  38.8%      0.311    0.388    0.345
+pull                        73      23  31.5%      0.232    0.315    0.267
+late_cut                    43       5  11.6%      0.077    0.116    0.093
+───────────────────────────────────────────────────────────────────────────
+MACRO AVG                  894     363  40.6%      0.369    0.406    0.374
+
+── Confusion matrix (rows=true, cols=predicted) ──
+
+            defensiv  down_the     flick      hook  late_cut    lofted      pull  square_c
+──────────────────────────────────────────────────────────────────────────────────────────
+defensiv        [37]         8        12         4        15         1         4         5
+down_the           7      [64]        13         4        11        17         8         3
+flick             22        14      [54]         3        11        19         6         5
+hook               0         0         3      [57]         0         5         9         2
+late_cut           6         7         5         2       [5]         5         3        10
+lofted            11        65        30        32        13     [104]        39        12
+pull               5         8         5        19         3         5      [23]         5
+square_c           1         5         1         4         7         5         7      [19]
+
+── Top-5 most confused pairs ──
+  lofted                 → down_the_wicket        : 65
+  lofted                 → pull                   : 39
+  lofted                 → hook                   : 32
+  lofted                 → flick                  : 30
+  flick                  → defensive              : 22
+
+  Confusion matrix PNG → docs\eval\exp1_test.png
+
+
